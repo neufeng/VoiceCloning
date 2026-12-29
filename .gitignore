@@ -1,0 +1,14 @@
+# 默认忽略本地资源、模型软链接、环境、参考录音和实验结果。
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/requirements.txt
+!/*.py
+!/voices.json
+!/params.json
+!/comparison-1228/
+!/comparison-more/
+/comparison-*/*
+!/comparison-*/compare.py
+!/comparison-*/index.html

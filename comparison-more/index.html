@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>六组旁白盲听</title>
+<style>body{max-width:740px;margin:5vh auto;padding:0 4%;background:#f6f5ef;color:#153d39;font:16px/1.75 system-ui}section,footer{padding:5px 5% 24px;margin:20px 0;background:white;border-radius:20px}small{letter-spacing:3px}audio{width:100%;margin:4px 0 10px}summary,button,label{cursor:pointer}label{display:inline-block;padding:4px 10px;border-radius:15px;background:#eff4f2;margin:3px}label:has(:checked),button{background:#125d50;color:white}button{border:none;border-radius:24px;padding:12px 24px;font:inherit}summary{margin-top:14px}input{accent-color:#db8841}h2{margin-bottom:8px}#result{white-space:pre-wrap}</style>
+<small>旁白盲听　/　第二轮</small><h1>谁更像原声？谁讲得更自然？</h1>
+谁也没想到，哪吒刚一转身，身后的大门就关上了。<br>他屏住呼吸，听见门外传来三声轻响。<br>奇怪，明明没有人，那盏灯怎么又亮了？
+<p>每组独立随机排序。先听原声，再比较 A、B。可只评部分音色，刷新会清空选择。所有音频均在本机播放。</p>
+<main></main><footer><h2>你的偏好</h2><button id="show">汇总当前选择</button><div id="result" aria-live="polite"></div></footer>
+<script>
+const voices={qiaofeng:'乔峰',bainiangzi:'白娘子',tangbohu:'唐伯虎',rongmomo:'容嬷嬷',duanyu:'段誉',ziwei:'紫薇'},dims=['更像原声','情绪更自然'],order={}
+for(const [v,title] of Object.entries(voices)){
+ const names=order[v]=['Qwen','VoxCPM2'];if(Math.random()<.5)names.reverse()
+ const s=document.createElement('section')
+ s.innerHTML='<h2>'+title+'</h2>'+['../voices/'+v+'/ref.wav',...names.map(n=>v+'-'+n+'.wav')].map((src,i)=>['原声参考','A','B'][i]+'<audio controls preload="metadata" src="'+src+'"></audio>').join('')+dims.map((d,i)=>'<div>'+d+' '+['A','B','相近'].map((a,j)=>'<label><input type=radio name="'+v+i+'" value="'+j+'">'+a+'</label>').join('')+'</div>').join('')+'<details><summary>揭晓本组</summary>A · '+names[0]+'　 B · '+names[1]+'</details>'
+ document.querySelector('main').append(s)
+}
+document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()}),true)
+function tally(){document.querySelector('#result').textContent=dims.map((d,i)=>{
+ let counts={Qwen:0,VoxCPM2:0,相近:0}
+ for(let v in voices){let r=document.querySelector('input[name="'+v+i+'"]:checked');if(r)counts[order[v][r.value]||'相近']++}
+ return d+'　'+Object.entries(counts).map(([k,n])=>k+' '+n+' 票').join('　')
+}).join('\n')}
+document.querySelector('#show').onclick=tally
+document.onchange=()=>document.querySelector('#result').textContent=''
+</script></html>

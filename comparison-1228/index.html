@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>旁白盲听</title>
+<style>body{max-width:760px;margin:6vh auto;padding:0 5%;background:#f6f5f0;color:#173a38;font:16px/1.8 system-ui}section{padding:1em 1.5em;margin:1em 0;background:white;border-radius:18px}audio{width:100%;margin:6px 0}summary{cursor:pointer;color:#007365}small{letter-spacing:3px}h2{margin:0}button{border:0;background:#175954;color:white;padding:10px 18px;border-radius:30px;cursor:pointer}</style>
+<small>LOCAL AUDIO / 01</small><h1>同一句话，两种旁白</h1>
+谁也没想到，哪吒刚一转身，身后的大门就关上了。<br>他屏住呼吸，听见门外传来三声轻响。<br>奇怪，明明没有人，那盏灯怎么又亮了？
+<p>先听原声，再比较「哪吒」的读音、停顿和最后一句的语气。刷新页面可重新随机排序。</p>
+<main></main>
+<script>
+for(let [v,label,ref] of [['fengshen','封神榜','../ref.wav'],['mixiaoquan','米小圈','../voices/mixiaoquan/ref.wav']]){
+let names=['Qwen','VoxCPM2'];if(Math.random()<.5)names.reverse()
+let s=document.createElement('section');s.innerHTML='<h2>'+label+'</h2>'+[ref,...names.map(n=>v+'-'+n+'.wav')].map((src,i)=>['原声参考','A','B'][i]+'<audio controls preload="metadata" src="'+src+'"></audio>').join('')+'<details><summary>揭晓模型</summary>A · '+names[0]+'　 B · '+names[1]+'</details>';document.querySelector('main').append(s)}
+document.addEventListener('play',e=>document.querySelectorAll('audio').forEach(a=>{if(a!==e.target)a.pause()}),true)
+</script>
